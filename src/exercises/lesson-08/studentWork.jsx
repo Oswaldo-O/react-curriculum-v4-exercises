@@ -1,6 +1,6 @@
 //Lesson-08 Advanced Hooks: useCallback and useMemo, Optimizing a React App
 //Exercise: Book Library Dashboard Performance Optimization
-
+import { useCallback } from 'react';
 import { useState } from 'react';
 import { bookData, getAllGenres, filterBooksByGenre } from './bookData.js';
 import {
@@ -24,25 +24,36 @@ export default function StudentWork() {
 
   // TODO #1: Optimize this search handler with useCallback
   // This function is recreated on every render, causing BookCard re-renders
-  const handleSearch = (e) => {
-    setSearchTerm(e.target.value);
-  };
+  const handleSearch = useCallback(
+    (e) => {
+      setSearchTerm(e.target.value);
+    },
+    [setSearchTerm]
+  );
 
   // TODO #2: Optimize this favorite toggle handler with useCallback
   // This function is recreated on every render, causing BookCard re-renders
-  const handleToggleFavorite = (bookId) => {
-    setFavorites((prev) =>
-      prev.includes(bookId)
-        ? prev.filter((id) => id !== bookId)
-        : [...prev, bookId]
-    );
-  };
+  const handleToggleFavorite = useCallback(
+    (bookId) => {
+      setFavorites((prev) =>
+        prev.includes(bookId)
+          ? prev.filter((id) => id !== bookId)
+          : [...prev, bookId]
+      );
+    },
+    [setFavorites]
+  );
 
-  const handleGenreToggle = (genre) => {
-    setSelectedGenres((prev) =>
-      prev.includes(genre) ? prev.filter((g) => g !== genre) : [...prev, genre]
-    );
-  };
+  const handleGenreToggle = useCallback(
+    (genre) => {
+      setSelectedGenres((prev) =>
+        prev.includes(genre)
+          ? prev.filter((g) => g !== genre)
+          : [...prev, genre]
+      );
+    },
+    [setSelectedGenres]
+  );
 
   // Filter books by search term and selected genres
   let filteredBooks = bookData.filter(
